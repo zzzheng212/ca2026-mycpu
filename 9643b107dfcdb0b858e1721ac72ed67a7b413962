@@ -1,0 +1,37 @@
+{
+ "schema": 2,
+ "student": "unset",
+ "email": "",
+ "head": "9643b107dfcdb0b858e1721ac72ed67a7b413962",
+ "base": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala"
+ ],
+ "change_sha256": "1bfa4fd9fa9c2c85c86fae4827002600b2f010a65cac3f30ee869dc3698d1592",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+   "line": 155,
+   "exercise": "1.9",
+   "quote": "    stage_cause(2) := Mux(target_misaligned, HaltCause.Misaligned, HaltCause.Running)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Ipnut: when a jump or taken branch to a non 4 byte aligned target, where target_misaligned is true. This line produce stage_cause(2) = haltcause.misaligned, which makes the CPU halt without writing ra or pc. if wrong, haltspec fails in cosimulation because the core commits the instruction, writes the link address to ra and pc instead of halting with haltcause.misaligned"
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+   "line": 38,
+   "exercise": "1.8",
+   "quote": "    val value = MuxLookup(io.rd_source, io.alu_result)(Seq(",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "this line select the 32 bits write back value for rd according to rd_source: io.load_value for rdsource.load,pc_plus4 for rdsource.link and io.alu.result for rdsource.alu. Its value matters in the clock cycle when an instruction that writes a non-x0 register commit change is high. Signals that read it include io.reg_wdata and io.retire_value."
+  }
+ ],
+ "answered_at": "2026-12-20T23:06:37+0800"
+}
