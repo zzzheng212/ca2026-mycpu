@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "unset",
+ "email": "",
+ "head": "a5cd8a2803153eae72893dd6925abee7e6040832",
+ "base": "9643b107dfcdb0b858e1721ac72ed67a7b413962",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "ec949e48d670d994ebeca7071790f04d0412747a1ab28a6998fc3b826a81dbf5",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+   "line": 173,
+   "exercise": "2.1",
+   "quote": "    val rows: Seq[(Kind.Type, ControlRow)] = Seq(",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "this table maps each riscv.kind from the bootcamp RV32I decode rows to a controlrow at elaboration time, deciding the control flags, rdwrite and resource while keeping the ALU control fields. Because it builds the combinational table, itutputs matter in every clock cycle in which an RV32I instruction is decoded and executed. Signals that read it include decode.io.ctrl.re_write, decode.io.ctrl.rd_source, and io.ctrl.load."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 178,
+   "exercise": "2.3",
+   "quote": "      quotient  := Cat(quotient(30, 0), fits)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "input divu with dividend = 7 and divisor = 2. in each of the 32 iterative cycles, this line shifts quotient left by 1 bit to expose the next dividend bit at quotient31 and shifts the new quotient bit fit the bit 0, producing quotient = 3 after 32 iterations."
+  }
+ ],
+ "answered_at": "2026-12-21T12:29:20+0800"
+}
