@@ -1,0 +1,42 @@
+{
+ "schema": 2,
+ "student": "unset",
+ "email": "",
+ "head": "f4e54e71576e865fd7da03eb04ca1bd23113a7d0",
+ "base": "a5cd8a2803153eae72893dd6925abee7e6040832",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "3ae53de98bc9afea1e6cd77e0f8c02d8905ec11f85b066c7d5d562872cc8f2b6",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 412,
+   "exercise": "3.2",
+   "quote": "    mcause_interrupt := io.trap.interrupt",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Mcause[31] nad mcause_interrupt should match the selector of Mux(io.trap.interrupt). When bith an n occur. otherwise mcause[31] would mismatch mcause_code and mtval."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 218,
+   "exercise": "5.7",
+   "quote": "  io.video.hsync  := RegEnable(hsync, true.B, tick)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "when the scan counter reaches `h = 656` (`HVisible + HFront`)low). This line delays it by one pixel period so io.value.hsync becomes false.B in next period, aligned with io.video.x = 656.\nIf wrong vga fails its vesa timing and pipeline-alignment checks because hsync asserts one pixel early or starts asserted low after reset."
+  }
+ ],
+ "answered_at": "2026-12-21T23:18:57+0800"
+}
