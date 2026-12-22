@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "unset",
+ "email": "",
+ "head": "433ccf448276a2e1c3650114429fb4f3c872ac45",
+ "base": "528c1fa0f7eb22ce33e215d3017ed2eea6726ec4",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "0c26a0e423fb40caa96c7b79e534aea4e899640aa9197a345fb7cfdea76d4455",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 216,
+   "exercise": "4.2",
+   "quote": "  val id_from_mem = if (early) mem_fwd else no_result",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Only the earlybranch resolves branch and jalr in ID, and hazardunit doesn't stall an early consumer behind a non-late producer in MEM because it rely on EX/MEM forwarding into ID\nIf it were always no_result, Earlybranch would read stale register values in ID and mispredict branch or jump."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+   "line": 83,
+   "exercise": "4.2",
+   "quote": "      forward || (io.id.valid && io.id.early && (reads(io.ex) || (reads(io.mem) && io.mem.late)))",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Input: in earlybranch, add x1, x2, x3 is in EX and beq x1, x0, target is in ID, so foward is false while reads(io.ex) is true. If wrong hazardspec fails becuase beq evaluate using a stale x1 in ID, causing a wrong branch decision, wrog stall count, and triggering th EX and ID deciding different branch."
+  }
+ ],
+ "answered_at": "2026-12-23T00:00:54+0800"
+}
