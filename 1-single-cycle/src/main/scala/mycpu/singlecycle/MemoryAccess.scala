@@ -67,7 +67,7 @@ class MemoryAccess extends Module {
   // addresses: `lane_strobe(i)` says whether lane i of that word is written, and `lane_data(i)`
   // is the byte that goes there. A lane that is not written may carry anything. A load writes no
   // lane, which is what makes its request a read (`riscv.MemReq`; bootcamp 2.8; handout §T1.4).
-    val bad_align = (size === 1.U && offset(0)) || (size === 2.U && offset.orR)
+  val bad_align = (size === 1.U && offset(0)) || (size === 2.U && offset.orR)
   io.misaligned := (io.load || io.store) && bad_align
 
   for (i <- 0 until 4) {
@@ -95,9 +95,11 @@ class MemoryAccess extends Module {
   io.access         := (io.load || io.store) && !io.misaligned
   io.dmem.req.valid := io.enable && io.access
   io.done           := !io.access || io.dmem.resp.valid
-  val raw_data      = Mux(io.store, io.store_data, read_bytes)
-  io.access_data    := MuxLookup(size, raw_data)(Seq(
-    0.U -> raw_data(7, 0),
-    1.U -> raw_data(15, 0)
-  ))
+  val raw_data = Mux(io.store, io.store_data, read_bytes)
+  io.access_data := MuxLookup(size, raw_data)(
+    Seq(
+      0.U -> raw_data(7, 0),
+      1.U -> raw_data(15, 0)
+    )
+  )
 }
