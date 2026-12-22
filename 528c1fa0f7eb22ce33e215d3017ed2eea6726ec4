@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "unset",
+ "email": "",
+ "head": "528c1fa0f7eb22ce33e215d3017ed2eea6726ec4",
+ "base": "a5cd8a2803153eae72893dd6925abee7e6040832",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala"
+ ],
+ "change_sha256": "db9e821ea7c855c9f6ee50e0131f13be6565264d63a335ce785a6a13d3911221",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+   "line": 96,
+   "exercise": "3.6",
+   "quote": "  when(write && at(MtimecmpLo)) {",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This condition decides whether to updata the lower 32 bits of the 64bits mtimecmp register with wdata while keeping mtimecmp(63,32) unchanged, wen a full-word store (req.valid && wstrb === 0xf) targets offset mtimecmplo(+0x4000)\nIt is evaluated in the clock cycle when that store reaches clint, updating mtmcmp at the clock qdge so the new value takes effect form the next cycle onward."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 384,
+   "exercise": "3.2",
+   "quote": "    mstatus_mie  := mstatus_mpie",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Input: an mret commits mret_taken = true while returning from a trap entered with interrupts enabled mstatus_mie = false, mstatus_mpie = true, mstatus = 0x1800. This line restores mstatus_mie to true.B at the clck edge, so mstatus becomdes 0x1888 and global interrupts are reenabled.\nIf wrong trapSpec, T3interruptSpec, and RiscvTestsSpec fail because mstatus reads 0x1880 instead of 0x1888 after mret and pending interrupts are never taken again after returing from the handler."
+  }
+ ],
+ "answered_at": "2026-12-22T16:48:14+0800"
+}
