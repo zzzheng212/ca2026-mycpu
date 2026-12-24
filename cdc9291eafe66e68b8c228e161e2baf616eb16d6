@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "P76151026",
+ "email": "",
+ "head": "cdc9291eafe66e68b8c228e161e2baf616eb16d6",
+ "base": "433ccf448276a2e1c3650114429fb4f3c872ac45",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "26769aacb4a8ac8b709c2acb021cc3db37e8be6c52226ecbe0fbe9a0dea57cbc",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 211,
+   "exercise": "5.7",
+   "quote": "  val fb_word = fb_y * WordsPerLine.U + fb_x(fb_x.getWidth - 1, 3)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line computes the 32 bits word index in the front framebuffer for the 160 * 120 pixel under screen position after 4 * 4 scaling, since each word pack 8 four bit pixels and each line has wordsperline = 20 words.\nIts value matters on every tick cycle in the visible region, one pixel period before that pixel is output on io.video.rgb."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 126,
+   "exercise": "5.3",
+   "quote": "  io.master.b.valid     := b_due && (w_none || Mux1H(w_sel, io.slaves.map(_.b.valid)))",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line decides whether the decoder asserts BVALID to the master; only after both the AW and Wtransfers of the write have completed, and eitheer the address was unmapped or the selected slave asserts its own b.valid.\nIts value matters from the cycle after both AW and W have fired until the B transfer completes. Signals that read it include io.master.b.fire and axi4litemaster.io.axui.b.valid."
+  }
+ ],
+ "answered_at": "2026-12-24T23:13:03+0800"
+}
