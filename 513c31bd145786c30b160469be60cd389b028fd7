@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "P76151026",
+ "email": "",
+ "head": "513c31bd145786c30b160469be60cd389b028fd7",
+ "base": "cdc9291eafe66e68b8c228e161e2baf616eb16d6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "33e61a947dbb1cd302559267bbd61976a0bc209504dbe58ca470019e662dd03f",
+ "questions": [
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 76,
+   "exercise": null,
+   "quote": "    srli    t3, a1, 12",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "This srli instruction reads a1 and write t3, shifting off right by 12 before andi with 0xff and slli by 12, then combining t0, t1, t2 and t3 into a0 alongside the 0x3ff field in t1."
+  },
+  {
+   "file": "software/programs/quiz-nn/routines.S",
+   "line": 39,
+   "exercise": null,
+   "quote": "    addi    t4, t4, %lo(quiz_states)",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "This addi instruction adds the ow 12bits offset to the upper 20 bits loadedby lui into t4, forming the exact 32bits base address of quiz_states before adding t0 into a0 and t2 into a1. Without this instruction, one call would take 1 fewer cycle, but it would copy fromm and write to the wrong address whenever %lo(quiz_states) is nonzero, corrupting memory and failing quiz_state_copy."
+  }
+ ],
+ "answered_at": "2026-12-25T19:45:12+0800"
+}
